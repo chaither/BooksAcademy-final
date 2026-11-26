@@ -62,7 +62,7 @@
             <div class="absolute inset-0 z-0">
                 <video autoplay loop muted playsinline class="w-full h-full object-cover object-top opacity-80">
                     <source src="{{ asset('images/pressroom.mp4') }}" type="video/mp4">
-                    <img src="{{ asset('images/cover6.png') }}" alt="Pressroom Background"
+                    <img src="{{ asset('images/cover9.png') }}" alt="Pressroom Background"
                         class="w-full h-full object-cover object-top opacity-80">
                 </video>
                 <div class="absolute inset-0 hero-bg-overlay"></div>

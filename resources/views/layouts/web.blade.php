@@ -19,14 +19,14 @@
     <meta property="og:url" content="@yield('canonical_url', url()->current())">
     <meta property="og:title" content="@yield('meta_title', 'Books Academy — Professional Publishing House')">
     <meta property="og:description" content="@yield('meta_description', 'Books Academy is a premier professional publishing house dedicated to helping authors refine, publish, and distribute their works globally. Turn your manuscript into a masterpiece.')">
-    <meta property="og:image" content="@yield('og_image', asset('images/logo1.png'))">
+    <meta property="og:image" content="@yield('og_image', asset('images/gold1.png'))">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="@yield('canonical_url', url()->current())">
     <meta property="twitter:title" content="@yield('meta_title', 'Books Academy — Professional Publishing House')">
     <meta property="twitter:description" content="@yield('meta_description', 'Books Academy is a premier professional publishing house dedicated to helping authors refine, publish, and distribute their works globally. Turn your manuscript into a masterpiece.')">
-    <meta property="twitter:image" content="@yield('og_image', asset('images/logo1.png'))">
+    <meta property="twitter:image" content="@yield('og_image', asset('images/gold1.png'))">
 
     <link rel="icon" type="image/png" href="{{ asset('images/gold1.png') }}">
 
@@ -63,7 +63,7 @@
 </head>
 
 <body
-    class="bg-transparent text-slate-800 transition-colors duratiwon-200 selection:bg-blue-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden"
+    class="bg-transparent text-slate-800 transition-colors duration-200 selection:bg-blue-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden"
     @if(request()->is('/'))
         style="background-image: url('{{ asset('images/cover9.png') }}'); background-size: cover; background-position: center; background-attachment: fixed; background-repeat: no-repeat;"
     @endif
