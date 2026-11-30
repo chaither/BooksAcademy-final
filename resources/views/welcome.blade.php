@@ -122,7 +122,6 @@
                         </div>
                     @endforeach
                 </div>
-                <!-- Removed Shelf Graphic -->
             </div>
         </div>
 
@@ -2977,8 +2976,6 @@
             const globeMesh = new THREE.Mesh(sphereGeo, sphereMat);
             globeGroup.add(globeMesh);
 
-            // 2. Removed wireframe, using the actual map texture now
-
             // Add particles around the globe
             const particleGeo = new THREE.BufferGeometry();
             const particleCount = 200;
@@ -2995,19 +2992,6 @@
             const particleMat = new THREE.PointsMaterial({ size: 1.5, color: 0xc9a227, transparent: true, opacity: 0.6 });
             const particleMesh = new THREE.Points(particleGeo, particleMat);
             globeGroup.add(particleMesh);
-
-            // 3. Atmosphere Glow (Removed per user request)
-            /*
-            const atmosGeo = new THREE.SphereGeometry(globeRadius + 8, 64, 64);
-            const atmosMat = new THREE.MeshBasicMaterial({
-                color: 0xc9a227,
-                transparent: true,
-                opacity: 0.05,
-                side: THREE.BackSide
-            });
-            const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
-            globeGroup.add(atmosMesh);
-            */
 
             // Orbit Rings
             const orbits = [

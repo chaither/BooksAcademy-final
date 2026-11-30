@@ -82,6 +82,70 @@
             Skip Intro
         </button>
     </div>
+
+    <!-- Official Notice Notification Modal (Shown after intro video) -->
+    <div id="official-notice-modal"
+        class="fixed inset-0 z-[9995] hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+        role="dialog" aria-modal="true" aria-labelledby="official-notice-title">
+        <div id="official-notice-panel"
+            class="relative w-full max-w-xl rounded-2xl bg-[#0B0F17] border border-[#C4A052]/40 shadow-[0_25px_70px_rgba(0,0,0,0.85)] text-[#F8F5EE] overflow-hidden transform scale-95 transition-transform duration-300">
+            <!-- Top Gold Accent Line -->
+            <div class="h-[3px] w-full bg-gradient-to-r from-transparent via-[#C4A052] to-transparent"></div>
+
+            <!-- Close Button -->
+            <button type="button" id="close-official-notice-x"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:text-[#C4A052] hover:border-[#C4A052] transition-colors cursor-pointer"
+                aria-label="Close Notice">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="p-6 sm:p-8 space-y-5">
+                <!-- Icon & Badge -->
+                <div class="flex items-center gap-3.5 pr-8">
+                    <div class="w-12 h-12 rounded-full bg-amber-500/15 border border-[#C4A052]/50 flex items-center justify-center shrink-0 text-[#E5D3B3]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#C4A052]">
+                            Important Public Notice
+                        </span>
+                        <h3 id="official-notice-title" class="text-xl sm:text-2xl font-serif font-semibold text-[#F8F5EE] leading-snug mt-0.5">
+                            Books Academy Is Still Active &amp; Operating
+                        </h3>
+                    </div>
+                </div>
+
+                <!-- Notice Body -->
+                <div class="space-y-3.5 text-sm sm:text-base leading-relaxed text-slate-300 border-t border-[#C4A052]/20 pt-4">
+                    <p>
+                        We want to inform all our valued authors, clients, and visitors that <strong class="text-[#F8F5EE]">Books Academy LLC is still active and fully operating</strong> through this official website.
+                    </p>
+                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-100 text-sm leading-relaxed">
+                        <strong class="text-amber-300">Security Advisory:</strong> All of Books Academy&rsquo;s social media accounts &mdash; <strong class="text-white">especially our Facebook page</strong> &mdash; have been <strong class="text-white">hacked / compromised</strong>. Please disregard any unauthorized posts, links, messages, or requests coming from any of our social media pages.
+                    </div>
+                    <p>
+                        For verified updates, inquiries, or publishing assistance, please communicate with us directly through this official website (<strong class="text-[#E5D3B3]">booksacademy.net</strong>) only.
+                    </p>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+                    <a href="{{ route('contact') }}"
+                        class="w-full sm:w-auto text-center px-5 py-2.5 rounded-lg border border-[#C4A052]/50 text-[#E5D3B3] hover:bg-[#C4A052]/10 text-xs font-bold uppercase tracking-wider transition-colors">
+                        Contact Us
+                    </a>
+                    <button type="button" id="close-official-notice-btn"
+                        class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#C4A052] hover:bg-[#b08d42] text-[#06080b] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                        I Understand
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
     @endif
 
     <!-- Navigation Bar -->
@@ -166,8 +230,6 @@
 
             <!-- Actions Right -->
             <div class="w-32 lg:w-40 xl:w-48 flex items-center justify-end gap-3.5 z-10">
-                <!-- Removed Theme Toggle -->
-
                 <!-- Auth Links -->
                 @if (Route::has('login'))
                     <div class="hidden lg:flex items-center gap-2">
@@ -186,13 +248,6 @@
                                 </svg>
                                 Log in
                             </a>
-                            {{-- @if (Route::has('register'))
-                                <a href="{{ route('register') }}"
-                                    class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-all shadow-sm"
-                                    id="btn-register">
-                                    Register
-                                </a>
-                            @endif --}}
                         @endauth
                     </div>
                 @endif
@@ -259,11 +314,7 @@
 
     <!-- Inline JavaScript for Interactivity -->
     <script>
-        // Theme switcher logic removed
-
-
-
-        // 3. Highlight/Select Service
+        // Highlight/Select Service
         const servicesData = {
             children: {
                 title: "Children's Book Publishing Package",
@@ -455,9 +506,58 @@
         const introSplash = document.getElementById('intro-splash');
         const introVideo = document.getElementById('intro-video');
         const skipIntroBtn = document.getElementById('skip-intro');
+        const officialNoticeModal = document.getElementById('official-notice-modal');
+        const officialNoticePanel = document.getElementById('official-notice-panel');
+        const closeOfficialNoticeX = document.getElementById('close-official-notice-x');
+        const closeOfficialNoticeBtn = document.getElementById('close-official-notice-btn');
+        let introHidden = false;
+        let noticeShown = false;
+
+        function showOfficialNotice() {
+            if (!officialNoticeModal || noticeShown) return;
+            noticeShown = true;
+            officialNoticeModal.classList.remove('hidden');
+            officialNoticeModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+            requestAnimationFrame(() => {
+                officialNoticeModal.classList.remove('opacity-0');
+                if (officialNoticePanel) {
+                    officialNoticePanel.classList.remove('scale-95');
+                    officialNoticePanel.classList.add('scale-100');
+                }
+            });
+        }
+
+        function closeOfficialNotice() {
+            if (!officialNoticeModal) return;
+            officialNoticeModal.classList.add('opacity-0');
+            if (officialNoticePanel) {
+                officialNoticePanel.classList.add('scale-95');
+                officialNoticePanel.classList.remove('scale-100');
+            }
+            setTimeout(() => {
+                officialNoticeModal.classList.add('hidden');
+                officialNoticeModal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        if (officialNoticeModal) {
+            if (closeOfficialNoticeX) closeOfficialNoticeX.addEventListener('click', closeOfficialNotice);
+            if (closeOfficialNoticeBtn) closeOfficialNoticeBtn.addEventListener('click', closeOfficialNotice);
+            officialNoticeModal.addEventListener('click', (e) => {
+                if (e.target === officialNoticeModal) closeOfficialNotice();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !officialNoticeModal.classList.contains('hidden')) {
+                    closeOfficialNotice();
+                }
+            });
+        }
 
         function hideIntro() {
-            if (introSplash) {
+            if (introSplash && !introHidden) {
+                introHidden = true;
                 introSplash.classList.add('opacity-0', 'pointer-events-none');
                 document.body.classList.remove('overflow-y-hidden');
                 
@@ -477,6 +577,9 @@
 
                 // Start logo connection animation as intro transitions out
                 startLogoAnimation();
+
+                // Show official public notice right after the short intro video finishes
+                setTimeout(showOfficialNotice, 700);
             }
         }
 
