@@ -998,13 +998,24 @@
                             Direct exposure to international agents and acquisitions editors
                         </li>
                     </ul>
+
+                    <!-- Exhibitor Directory CTA -->
+                    <div class="pt-2">
+                        <a href="https://www.londonbookfair.co.uk/en-gb/exhibitor-directory/exhibitor-details.books%20academy.org-6d66d942-53b4-4077-8516-b768340da18c.html"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#C4A052] hover:bg-[#b08d42] text-[#06080b] text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-lg shadow-[#C4A052]/20 transition-all duration-300 font-sans group">
+                            Visit Our London Book Fair Profile
+                            <svg class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- The Journey to Publication & Spotlight (Redesigned) -->
-        <!-- The Journey to Publication & Spotlight (Redesigned) -->
     <style>
         /* Journey Section Styles */
         #journey-section {
